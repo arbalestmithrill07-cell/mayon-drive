@@ -3,8 +3,6 @@
    Edit these values to update the website.
    ========================================================= */
 const CONFIG = {
-  // WhatsApp number in international format, digits only (no +, spaces or dashes)
-  whatsappNumber: "639XXXXXXXXX",
   businessName: "Mayon Drive Car Rental Services",
 
   // Fleet shown on the website and in the booking form.
@@ -29,9 +27,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 function waLink(text) {
-  // api.whatsapp.com is used instead of wa.me: some PH ISP/router DNS servers
-  // fail to resolve wa.me (DNS_PROBE_FINISHED_NXDOMAIN).
-  return `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
+  return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
 }
 
 function todayISO() {
@@ -59,10 +55,6 @@ function bookingRef() {
   const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
   return `MD-${ymd}-${rand}`;
 }
-
-/* ---------- Quick WhatsApp links ---------- */
-const QUICK_MSG = `Hi ${CONFIG.businessName}! 👋 I'd like to ask about renting a car.`;
-$$(".js-wa-quick").forEach((a) => { a.href = waLink(QUICK_MSG); });
 
 /* ---------- Mobile menu ---------- */
 const nav = $("#nav");
@@ -129,7 +121,21 @@ form.pickupDate.addEventListener("change", () => {
 });
 $("#year").textContent = new Date().getFullYear();
 
-const sendBtn = $("#sendBtn");
+const preview = $("#requestPreview");
+const message = $("#requestMessage");
+const share = $("#sendBtn");
+const copyStatus = $("#copyStatus");
+
+function clearPreview() {
+  preview.hidden = true;
+  message.value = "";
+  share.removeAttribute("href");
+  copyStatus.textContent = "";
+}
+form.addEventListener("input", clearPreview);
+$$("[data-vehicle], .js-pick-service, .js-pick-tour").forEach((link) => {
+  link.addEventListener("click", clearPreview);
+});
 
 // Validate; returns the WhatsApp message text, or null if invalid.
 function buildBooking() {
@@ -190,17 +196,25 @@ function buildBooking() {
   return lines.join("\n");
 }
 
-// The send button is a real link (works on every host, including sandboxed
-// previews). On click we validate; if valid we point it at WhatsApp and let
-// the browser open it, otherwise we cancel.
-sendBtn.addEventListener("click", (e) => {
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  clearPreview();
   const text = buildBooking();
-  if (!text) { e.preventDefault(); return; }
-  sendBtn.href = waLink(text);
+  if (!text) return;
+  message.value = text;
+  share.href = waLink(text);
+  preview.hidden = false;
+  message.focus({ preventScroll: true });
+  preview.scrollIntoView({ block: "nearest" });
 });
 
-// Pressing Enter in a field submits the form → same as clicking the button.
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  sendBtn.click();
+$("#copyRequest").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(message.value);
+    copyStatus.textContent = "Request copied.";
+  } catch {
+    message.focus();
+    message.select();
+    copyStatus.textContent = "Use your device’s Copy command to copy the selected request.";
+  }
 });
