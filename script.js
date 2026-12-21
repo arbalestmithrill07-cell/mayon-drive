@@ -29,7 +29,9 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 function waLink(text) {
-  return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  // api.whatsapp.com is used instead of wa.me: some PH ISP/router DNS servers
+  // fail to resolve wa.me (DNS_PROBE_FINISHED_NXDOMAIN).
+  return `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
 }
 
 function todayISO() {
