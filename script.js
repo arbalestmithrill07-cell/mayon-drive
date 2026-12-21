@@ -3,6 +3,13 @@
    Edit these values to update the website.
    ========================================================= */
 const CONFIG = {
+  // Business WhatsApp number. Leave "" until you have it.
+  //  - Empty: customers review/copy their request and pick the recipient in WhatsApp.
+  //  - Set (international format, digits only, e.g. "639XXXXXXXXX"): the booking
+  //    button opens a WhatsApp chat straight to this number with the booking typed in,
+  //    and the "Chat on WhatsApp" buttons appear.
+  whatsappNumber: "",
+
   businessName: "Mayon Drive Car Rental Services",
 
   // Fleet shown on the website and in the booking form.
@@ -26,8 +33,25 @@ const CAR_ICONS = {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+const WA_NUMBER = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+const HAS_NUMBER = WA_NUMBER.length >= 10 && WA_NUMBER.length <= 15;
+
+// api.whatsapp.com is used instead of wa.me: some PH ISP/router DNS servers
+// fail to resolve wa.me (DNS_PROBE_FINISHED_NXDOMAIN).
 function waLink(text) {
-  return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+  const phone = HAS_NUMBER ? `phone=${WA_NUMBER}&` : "";
+  return `https://api.whatsapp.com/send?${phone}text=${encodeURIComponent(text)}`;
+}
+
+/* ---------- Direct-chat mode (only when a number is set) ---------- */
+if (HAS_NUMBER) {
+  const quickMsg = `Hi ${CONFIG.businessName}! I'd like to ask about renting a car.`;
+  $$(".js-wa-quick").forEach((a) => { a.href = waLink(quickMsg); a.hidden = false; });
+  $("#bookIntro").innerHTML = "Fill in the form and tap <strong>Review Request</strong>, then <strong>Send to Mayon Drive</strong>. WhatsApp opens a chat with us with your booking already typed in — just press send. Your ride is confirmed when we reply with availability and the rate.";
+  $("#contactTitle").textContent = "Prefer to chat first?";
+  $("#contactText").textContent = "Tap the green WhatsApp button anytime to message our team directly.";
+  $("#sendLabel").textContent = "Send to Mayon Drive on WhatsApp";
+  $("#sendNote").textContent = "WhatsApp opens a chat with Mayon Drive with your request typed in. Tap Send to submit it.";
 }
 
 function todayISO() {

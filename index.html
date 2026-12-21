@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -50,6 +50,8 @@
       <div class="hero-buttons">
         <a href="#book" class="btn btn-gold">Book Your Ride</a>
         <a href="#fleet" class="btn btn-gold">View Fleet</a>
+        <!-- Shown only when CONFIG.whatsappNumber is set in script.js -->
+        <a hidden class="btn btn-wa js-wa-quick" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
     </div>
   </section>
@@ -123,7 +125,7 @@
         <span class="eyebrow">Booking request</span>
         <h2>Book Your <span class="g">Ride</span></h2>
         <div class="gold-rule left"></div>
-        <p>Fill in the form and tap <strong>Review Request</strong>. Copy your trip details or choose your Mayon Drive contact in WhatsApp. Your ride is confirmed when you receive a reply confirming availability and the rate.</p>
+        <p id="bookIntro">Fill in the form and tap <strong>Review Request</strong>. Copy your trip details or choose your Mayon Drive contact in WhatsApp. Your ride is confirmed when you receive a reply confirming availability and the rate.</p>
         <ul class="checks">
           <li>No sign-up or app download needed</li>
           <li>Fast confirmation from a real person</li>
@@ -131,8 +133,8 @@
           <li>Works on phone and computer (WhatsApp Web)</li>
         </ul>
         <div class="contact-card">
-          <strong>Before you share</strong>
-          <span>Check the recipient before sending your personal details. This site does not select a contact for you.</span>
+          <strong id="contactTitle">Before you share</strong>
+          <span id="contactText">Check the recipient before sending your personal details. This site does not select a contact for you.</span>
         </div>
       </div>
 
@@ -206,9 +208,9 @@
           <button type="button" id="copyRequest" class="btn btn-gold btn-block">Copy request</button>
           <a id="sendBtn" class="btn btn-wa btn-block" target="_blank" rel="noopener noreferrer">
           <svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.32.66 4.48 1.8 6.31L4 29l7.9-1.76A12 12 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm5.4 14.46c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-            Share via WhatsApp
+            <span id="sendLabel">Share via WhatsApp</span>
           </a>
-          <p class="form-note">Choose the recipient in WhatsApp and tap Send. Reviewing a request does not send it.</p>
+          <p class="form-note" id="sendNote">Choose the recipient in WhatsApp and tap Send. Reviewing a request does not send it.</p>
           <p class="form-note" id="copyStatus" role="status"></p>
         </div>
       </form>
@@ -293,7 +295,12 @@
     <p class="copyright">© <span id="year"></span> Mayon Drive Car Rental Services. All rights reserved.</p>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <!-- Floating WhatsApp button: shown only when CONFIG.whatsappNumber is set -->
+  <a hidden class="wa-float js-wa-quick" target="_blank" rel="noopener" aria-label="Chat with Mayon Drive on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.32.66 4.48 1.8 6.31L4 29l7.9-1.76A12 12 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm0 21.8c-1.86 0-3.6-.5-5.1-1.38l-.36-.21-4.68 1.04 1-4.55-.24-.38A9.75 9.75 0 0 1 6.2 15c0-5.420 4.42-9.8 9.84-9.8 5.4 0 9.8 4.38 9.8 9.8 0 5.4-4.4 9.8-9.8 9.8Zm5.4-7.34c-.3-.15-1.75-.86-2.020-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.250-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <script src="script.js?v=6"></script>
   <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

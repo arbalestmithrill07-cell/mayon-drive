@@ -11,6 +11,7 @@ Website for **Mayon Drive Car Rental Services** — Bicol Region, Philippines.
 
 ## Editing
 Open `script.js` and change the `CONFIG` block at the top:
+- `whatsappNumber` — leave `""` until the business number is ready. Then enter it in international format, digits only (e.g. `639XXXXXXXXX`): the booking button will open a WhatsApp chat straight to that number with the booking typed in, and "Chat on WhatsApp" buttons appear. While empty, customers copy their request or pick the recipient in WhatsApp themselves.
 - `fleet` — vehicle types, example models and seats
 
 Images live in `assets/` (`logo.jpg`, `banner.jpg`).

@@ -238,3 +238,6 @@ details p { padding: 0 1.3rem 1.2rem; color: var(--muted); }
   .hero-buttons { width: 100%; }
   .hero-buttons .btn { flex: 1; }
 }
+
+/* Elements with the hidden attribute stay hidden even if a class sets display */
+[hidden] { display: none !important; }
