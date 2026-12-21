@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mayon Drive Car Rental Services | Bicol Region, Philippines</title>
-  <meta name="claude:search" content="Car rental website for a Bicol, Philippines rental business in black and gold. Visitors browse services, fleet and tours, then fill in a booking form that opens WhatsApp with the booking pre-typed. Like a rent-a-car landing page with WhatsApp booking." />
-  <meta name="description" content="Mayon Drive Car Rental Services — self-drive rentals, chauffeur-driven rentals, airport transfers, point-to-point trips and Bicol tours. Prepare a rental request to share." />
+  <meta name="claude:search" content="Car rental website for a Bicol, Philippines rental business in black and gold. Visitors browse services, fleet and tours, then go through a step-by-step booking wizard that prepares a WhatsApp booking request. Like a premium rent-a-car landing page." />
+  <meta name="description" content="Mayon Drive Car Rental Services — self-drive rentals, chauffeur-driven rentals, airport transfers, point-to-point trips and Bicol tours. Prepare your booking request in minutes." />
   <meta property="og:title" content="Mayon Drive Car Rental Services" />
   <meta property="og:description" content="Your Journey, Our Pride. Plan your ride in Bicol." />
   <meta property="og:image" content="assets/banner.jpg" />
@@ -14,144 +14,93 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header" id="top">
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand">
-        <img src="assets/logo.jpg" alt="Mayon Drive logo" />
+      <a href="#top" class="brand" aria-label="Mayon Drive home">
+        <img src="assets/logo.jpg" alt="" width="46" height="46" />
         <span class="brand-text"><span class="w">MAYON</span> <span class="g">DRIVE</span></span>
       </a>
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#fleet">Fleet</a>
-        <a href="#tours">Bicol Tours</a>
+        <a href="#tours">Tours</a>
         <a href="#how">How It Works</a>
         <a href="#faq">FAQ</a>
-        <a href="#book" class="btn btn-gold btn-sm">Book Now</a>
+        <a href="#book" class="btn btn-gold btn-sm nav-cta">Book Now</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <img class="hero-banner" src="assets/banner.jpg" alt="Mayon Drive Car Rental Services — Your Journey, Our Pride. Bicol Region, Philippines." />
-    <div class="container hero-cta">
-      <div>
-        <h1>Explore Bicol in comfort &amp; style.</h1>
-        <p>Choose a self-drive rental or ride with a professional driver.</p>
-      </div>
-      <div class="hero-buttons">
-        <a href="#book" class="btn btn-gold">Book Your Ride</a>
-        <a href="#fleet" class="btn btn-gold">View Fleet</a>
-        <!-- Shown only when CONFIG.whatsappNumber is set in script.js -->
-        <a hidden class="btn btn-wa js-wa-quick" target="_blank" rel="noopener">Chat on WhatsApp</a>
-      </div>
-    </div>
-  </section>
+  <main id="top">
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
 
-  <!-- Services -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">What we offer</span>
-        <h2>Our <span class="g">Services</span></h2>
-        <div class="gold-rule"></div>
-      </div>
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 0 1 7.75 6h-3.1a4.98 4.98 0 0 0-9.3 0h-3.1A8 8 0 0 1 12 4Zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-7.75 2h3.1A5 5 0 0 0 11 15.9v3.1A8 8 0 0 1 4.25 12Zm8.75 7v-3.1A5 5 0 0 0 16.65 12h3.1A8 8 0 0 1 13 19Z"/></svg></div>
-          <h3>Self-Drive Rentals</h3>
-          <p>Freedom to explore at your own pace. Clean, well-maintained vehicles ready for your trip.</p>
-          <a href="#book" class="link js-pick-service" data-service="Self-Drive Rental">Book self-drive →</a>
-        </article>
-        <article class="service-card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2c-2.8 0-5 1.1-5 2.5V6h10V4.5C17 3.1 14.8 2 12 2Zm-5 5v1a5 5 0 0 0 10 0V7H7Zm-3 15c0-4 3.6-7 8-7s8 3 8 7H4Z"/></svg></div>
-          <h3>With Driver Service</h3>
-          <p>Sit back and relax. Our professional, courteous drivers know every road in Bicol.</p>
-          <a href="#book" class="link js-pick-service" data-service="With Driver (Chauffeur)">Book with driver →</a>
-        </article>
-        <article class="service-card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 19c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5H3Zm13.5 0c0-1.9-.7-3.6-1.9-4.9.45-.07.9-.1 1.4-.1 2.8 0 5 2.2 5 5h-4.5Z"/></svg></div>
-          <h3>Family &amp; Group Travel</h3>
-          <p>Spacious MPVs and vans for family outings, barkada trips, events and company outings.</p>
-          <a href="#book" class="link js-pick-service" data-service="Family & Group Travel">Book for a group →</a>
-        </article>
-        <article class="service-card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></div>
-          <h3>Airport Transfers</h3>
-          <p>On-time pick-ups and drop-offs at Bicol International Airport (Daraga) and beyond.</p>
-          <a href="#book" class="link js-pick-service" data-service="Airport Transfer">Book a transfer →</a>
-        </article>
-        <article class="service-card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6c0 4.5 6 11 6 11s6-6.5 6-11a6 6 0 0 0-6-6Zm0 8.2A2.2 2.2 0 1 1 12 5.8a2.2 2.2 0 0 1 0 4.4ZM5 20h14v2H5z"/></svg></div>
-          <h3>Point-to-Point Trips</h3>
-          <p>Direct rides between cities and provinces — Legazpi, Naga, Sorsogon, Daet and more.</p>
-          <a href="#book" class="link js-pick-service" data-service="Point-to-Point Trip">Book a trip →</a>
-        </article>
-        <article class="service-card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 20 9.5 6l3.2 5.6L15 8l7 12H2Zm7.5-10.2L6.2 16h3.3l1.8-3.1-1.8-3.1Z"/></svg></div>
-          <h3>Bicol Tours</h3>
-          <p>Mayon Volcano, Cagsawa Ruins, Donsol, Caramoan and more — guided day tours and packages.</p>
-          <a href="#book" class="link js-pick-service" data-service="Bicol Tour">Book a tour →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fleet -->
-  <section class="section section-dark" id="fleet">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Choose your ride</span>
-        <h2>Our <span class="g">Fleet</span></h2>
-        <div class="gold-rule"></div>
-        <p class="sub">Tap “Reserve” to pre-fill your booking. Rates depend on duration, destination and service type.</p>
-      </div>
-      <div class="fleet-grid" id="fleetGrid"><!-- filled by script.js --></div>
-    </div>
-  </section>
-
-  <!-- Booking -->
-  <section class="section" id="book">
-    <div class="container booking-wrap">
-      <div class="booking-info">
-        <span class="eyebrow">Booking request</span>
-        <h2>Book Your <span class="g">Ride</span></h2>
-        <div class="gold-rule left"></div>
-        <p id="bookIntro">Fill in the form and tap <strong>Review Request</strong>. Copy your trip details or choose your Mayon Drive contact in WhatsApp. Your ride is confirmed when you receive a reply confirming availability and the rate.</p>
-        <ul class="checks">
-          <li>No sign-up or app download needed</li>
-          <li>Fast confirmation from a real person</li>
-          <li>Booking reference generated for you</li>
-          <li>Works on phone and computer (WhatsApp Web)</li>
-        </ul>
-        <div class="contact-card">
-          <strong id="contactTitle">Before you share</strong>
-          <span id="contactText">Check the recipient before sending your personal details. This site does not select a contact for you.</span>
+      <!-- Animated road: a gold car drives across the bottom of the hero -->
+      <div class="hero-road" aria-hidden="true">
+        <div class="speed-lines"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="road"><div class="lanes"></div></div>
+        <div class="drive">
+          <div class="drive-car">
+            <span class="beam"></span>
+            <svg class="car-body-svg" viewBox="0 0 260 90">
+              <defs>
+                <linearGradient id="carGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f8e19a" />
+                  <stop offset=".55" stop-color="#d4a63a" />
+                  <stop offset="1" stop-color="#8a6416" />
+                </linearGradient>
+              </defs>
+              <!-- body -->
+              <path fill="url(#carGold)" d="M14 62c-6 0-10-4-10-9v-6c0-5 3-8 8-9l42-9 30-19c5-3 11-5 17-5h58c7 0 13 3 18 7l26 22 30 5c9 2 15 8 15 16v6c0 6-4 10-10 10h-14a24 24 0 0 0-47 0H85a24 24 0 0 0-47 0H14Z"/>
+              <!-- windows -->
+              <path fill="#0b0b0b" opacity=".85" d="M72 30 96 15c4-2 8-3 12-3h26v18H72Zm70 0V12h28c5 0 9 2 13 5l15 13h-56Z"/>
+              <!-- headlight / taillight -->
+              <rect x="236" y="40" width="16" height="6" rx="3" fill="#fff6d6" />
+              <rect x="6" y="42" width="10" height="6" rx="3" fill="#ff5a3c" />
+              <!-- door line -->
+              <path d="M140 32v28" stroke="#8a6416" stroke-width="2" />
+            </svg>
+            <svg class="wheel w-back" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#111" stroke="#d4a63a" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#d4a63a"/><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3" stroke="#d4a63a" stroke-width="2"/></svg>
+            <svg class="wheel w-front" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#111" stroke="#d4a63a" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#d4a63a"/><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3" stroke="#d4a63a" stroke-width="2"/></svg>
+            <span class="dust"></span>
+          </div>
         </div>
       </div>
-
-      <form class="booking-form" id="bookingForm" novalidate>
-        <div class="form-row">
-          <label>Full name *
-            <input type="text" name="name" id="f-name" required autocomplete="name" placeholder="Juan Dela Cruz" />
-          </label>
-          <label>Mobile number *
-            <input type="tel" name="phone" id="f-phone" required autocomplete="tel" placeholder="09XX XXX XXXX" />
-          </label>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Bicol Region, Philippines</span>
+          <h1>Your Journey,<br /><span class="g">Our Pride.</span></h1>
+          <p class="lead">Premium car rentals in the shadow of Mayon. Drive yourself or ride with a professional driver — airport transfers, city trips and Bicol tours.</p>
+          <div class="hero-buttons">
+            <a href="#book" class="btn btn-gold btn-lg">Book Your Ride
+              <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6L13 5Z"/></svg>
+            </a>
+            <a href="#fleet" class="btn btn-ghost btn-lg">View Fleet</a>
+            <!-- Shown only when CONFIG.whatsappNumber is set in script.js -->
+            <a hidden class="btn btn-wa btn-lg js-wa-quick" target="_blank" rel="noopener">
+              <svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-wa" /></svg>Chat on WhatsApp
+            </a>
+          </div>
+          <ul class="hero-chips">
+            <li>Self-drive</li><li>With driver</li><li>Airport transfers</li><li>Bicol tours</li>
+          </ul>
         </div>
 
-        <div class="form-row">
-          <label>Service *
-            <select name="service" id="serviceSelect" required>
-              <option value="">Select a service</option>
+        <!-- Quick booking bar -->
+        <form class="quick-book glass" id="quickBook" aria-label="Quick booking">
+          <p class="qb-title">Start your booking</p>
+          <label>Service
+            <select id="qb-service">
+              <option value="">Choose a service</option>
               <option>Self-Drive Rental</option>
               <option>With Driver (Chauffeur)</option>
               <option>Family &amp; Group Travel</option>
@@ -160,120 +109,345 @@
               <option>Bicol Tour</option>
             </select>
           </label>
-          <label>Vehicle type *
-            <select name="vehicle" id="vehicleSelect" required>
-              <option value="">Select a vehicle</option>
-            </select>
+          <label>Pick-up location
+            <input type="text" id="qb-pickup" placeholder="e.g. Legazpi City" />
           </label>
+          <label>Pick-up date
+            <input type="date" id="qb-date" />
+          </label>
+          <button type="submit" class="btn btn-gold btn-block">Continue
+            <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6L13 5Z"/></svg>
+          </button>
+        </form>
+      </div>
+      <a href="#perks" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ============ Perks strip ============ -->
+    <section class="perks" id="perks">
+      <div class="container perks-grid">
+        <div class="perk reveal">
+          <span class="perk-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.5 2-1 1.7L11 13V6h2v6.4Z"/></svg></span>
+          <div><h3>Book in minutes</h3><p>A quick 3-step request — no sign-up.</p></div>
+        </div>
+        <div class="perk reveal">
+          <span class="perk-ico"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4Zm-1.5 16L6 12.5l1.4-1.4 3.1 3.1 6.1-6.1L18 9.5 10.5 17Z"/></svg></span>
+          <div><h3>Well-maintained cars</h3><p>Clean, checked and ready before every trip.</p></div>
+        </div>
+        <div class="perk reveal">
+          <span class="perk-ico"><svg viewBox="0 0 24 24"><path d="M12 2c-2.8 0-5 1.1-5 2.5V6h10V4.5C17 3.1 14.8 2 12 2Zm-5 5v1a5 5 0 0 0 10 0V7H7Zm-3 15c0-4 3.6-7 8-7s8 3 8 7H4Z"/></svg></span>
+          <div><h3>Professional drivers</h3><p>Courteous locals who know Bicol roads.</p></div>
+        </div>
+        <div class="perk reveal">
+          <span class="perk-ico"><svg viewBox="0 0 24 24"><path d="M2 20 9.5 6l3.2 5.6L15 8l7 12H2Z"/></svg></span>
+          <div><h3>Bicol-wide coverage</h3><p>Albay, CamSur, Sorsogon and beyond.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Services ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What we offer</span>
+          <h2>Our <span class="g">Services</span></h2>
+          <p class="sub">Whatever the trip, we have the right ride and the right driver for it.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 0 1 7.75 6h-3.1a4.98 4.98 0 0 0-9.3 0h-3.1A8 8 0 0 1 12 4Zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-7.75 2h3.1A5 5 0 0 0 11 15.9v3.1A8 8 0 0 1 4.25 12Zm8.75 7v-3.1A5 5 0 0 0 16.65 12h3.1A8 8 0 0 1 13 19Z"/></svg></div>
+            <h3>Self-Drive Rentals</h3>
+            <p>Freedom to explore at your own pace in a clean, well-maintained vehicle.</p>
+            <a href="#book" class="link js-pick-service" data-service="Self-Drive Rental">Book self-drive <span>→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2c-2.8 0-5 1.1-5 2.5V6h10V4.5C17 3.1 14.8 2 12 2Zm-5 5v1a5 5 0 0 0 10 0V7H7Zm-3 15c0-4 3.6-7 8-7s8 3 8 7H4Z"/></svg></div>
+            <h3>With Driver Service</h3>
+            <p>Sit back and relax. Our professional drivers know every road in Bicol.</p>
+            <a href="#book" class="link js-pick-service" data-service="With Driver (Chauffeur)">Book with driver <span>→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 19c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5H3Zm13.5 0c0-1.9-.7-3.6-1.9-4.9.45-.07.9-.1 1.4-.1 2.8 0 5 2.2 5 5h-4.5Z"/></svg></div>
+            <h3>Family &amp; Group Travel</h3>
+            <p>Spacious MPVs and vans for family outings, barkada trips and events.</p>
+            <a href="#book" class="link js-pick-service" data-service="Family & Group Travel">Book for a group <span>→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></div>
+            <h3>Airport Transfers</h3>
+            <p>On-time pick-ups and drop-offs at Bicol International Airport and beyond.</p>
+            <a href="#book" class="link js-pick-service" data-service="Airport Transfer">Book a transfer <span>→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6c0 4.5 6 11 6 11s6-6.5 6-11a6 6 0 0 0-6-6Zm0 8.2A2.2 2.2 0 1 1 12 5.8a2.2 2.2 0 0 1 0 4.4ZM5 20h14v2H5z"/></svg></div>
+            <h3>Point-to-Point Trips</h3>
+            <p>Direct rides between Legazpi, Naga, Sorsogon, Daet and more.</p>
+            <a href="#book" class="link js-pick-service" data-service="Point-to-Point Trip">Book a trip <span>→</span></a>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 20 9.5 6l3.2 5.6L15 8l7 12H2Zm7.5-10.2L6.2 16h3.3l1.8-3.1-1.8-3.1Z"/></svg></div>
+            <h3>Bicol Tours</h3>
+            <p>Mayon Volcano, Cagsawa Ruins, Donsol and more — day tours and packages.</p>
+            <a href="#book" class="link js-pick-service" data-service="Bicol Tour">Book a tour <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Fleet ============ -->
+    <section class="section section-dark" id="fleet">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Choose your ride</span>
+          <h2>Our <span class="g">Fleet</span></h2>
+          <p class="sub">Tap “Reserve” to pre-fill your booking. Rates depend on duration, destination and service type.</p>
+        </div>
+        <div class="fleet-grid" id="fleetGrid"><!-- filled by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ Booking wizard ============ -->
+    <section class="section booking-section" id="book">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Booking request</span>
+          <h2>Book Your <span class="g">Ride</span></h2>
+          <p class="sub" id="bookIntro">Three quick steps. At the end you can copy your request or share it on WhatsApp. Your ride is confirmed when you receive a reply confirming availability and the rate.</p>
         </div>
 
-        <div class="form-row">
-          <label>Pick-up location *
-            <input type="text" name="pickup" id="f-pickup" required placeholder="e.g. Bicol Int'l Airport, Legazpi City" />
-          </label>
-          <label>Drop-off / destination
-            <input type="text" name="dropoff" id="f-dropoff" placeholder="e.g. Cagsawa Ruins, Daraga" />
-          </label>
+        <div class="booking-layout">
+          <form class="wizard" id="bookingForm" novalidate>
+            <ol class="progress" id="progress" aria-label="Booking steps">
+              <li class="active"><span>1</span><em>Trip</em></li>
+              <li><span>2</span><em>Vehicle</em></li>
+              <li><span>3</span><em>Details</em></li>
+              <li><span>✓</span><em>Review</em></li>
+            </ol>
+            <div class="progress-bar"><i id="progressFill"></i></div>
+
+            <!-- Step 1: Trip -->
+            <fieldset class="step-panel" data-step="0">
+              <legend>Where and when?</legend>
+              <p class="field-label">Service *</p>
+              <div class="choice-grid" id="serviceChoices">
+                <label class="choice"><input type="radio" name="service" id="sv-self" value="Self-Drive Rental" /><span>Self-Drive</span></label>
+                <label class="choice"><input type="radio" name="service" id="sv-driver" value="With Driver (Chauffeur)" /><span>With Driver</span></label>
+                <label class="choice"><input type="radio" name="service" id="sv-group" value="Family &amp; Group Travel" /><span>Family &amp; Group</span></label>
+                <label class="choice"><input type="radio" name="service" id="sv-airport" value="Airport Transfer" /><span>Airport Transfer</span></label>
+                <label class="choice"><input type="radio" name="service" id="sv-p2p" value="Point-to-Point Trip" /><span>Point-to-Point</span></label>
+                <label class="choice"><input type="radio" name="service" id="sv-tour" value="Bicol Tour" /><span>Bicol Tour</span></label>
+              </div>
+              <div class="form-row">
+                <label>Pick-up location *
+                  <input type="text" name="pickup" id="f-pickup" required placeholder="e.g. Bicol Int'l Airport, Legazpi City" />
+                </label>
+                <label>Drop-off / destination
+                  <input type="text" name="dropoff" id="f-dropoff" placeholder="e.g. Cagsawa Ruins, Daraga" />
+                </label>
+              </div>
+              <div class="form-row three">
+                <label>Pick-up date *
+                  <input type="date" name="pickupDate" id="f-pickupDate" required />
+                </label>
+                <label>Pick-up time *
+                  <input type="time" name="pickupTime" id="f-pickupTime" required value="08:00" />
+                </label>
+                <label>Return date
+                  <input type="date" name="returnDate" id="f-returnDate" />
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Vehicle -->
+            <fieldset class="step-panel" data-step="1" hidden>
+              <legend>Choose your vehicle</legend>
+              <div class="vehicle-grid" id="vehicleChoices"><!-- filled by script.js --></div>
+              <div class="pax">
+                <span class="field-label">Passengers</span>
+                <div class="stepper">
+                  <button type="button" id="paxMinus" aria-label="Fewer passengers">−</button>
+                  <input type="number" name="passengers" id="f-passengers" min="1" max="30" value="1" inputmode="numeric" aria-label="Passengers" />
+                  <button type="button" id="paxPlus" aria-label="More passengers">+</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 3: Details -->
+            <fieldset class="step-panel" data-step="2" hidden>
+              <legend>Your details</legend>
+              <div class="form-row">
+                <label>Full name *
+                  <input type="text" name="name" id="f-name" required autocomplete="name" placeholder="Juan Dela Cruz" />
+                </label>
+                <label>Mobile number *
+                  <input type="tel" name="phone" id="f-phone" required autocomplete="tel" placeholder="09XX XXX XXXX" />
+                </label>
+              </div>
+              <label>Notes / special requests
+                <textarea name="notes" id="f-notes" rows="3" placeholder="Child seat, extra luggage, tour itinerary, flight number…"></textarea>
+              </label>
+            </fieldset>
+
+            <!-- Step 4: Review -->
+            <div class="step-panel" data-step="3" id="requestPreview" hidden>
+              <h3 class="legend">Your request is ready</h3>
+              <p class="muted">Check the details below, then copy or send it.</p>
+              <label class="sr-only" for="requestMessage">Your request</label>
+              <textarea id="requestMessage" rows="12" readonly></textarea>
+              <div class="review-actions">
+                <button type="button" id="copyRequest" class="btn btn-ghost">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+                  Copy request
+                </button>
+                <a id="sendBtn" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+                  <svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-wa" /></svg>
+                  <span id="sendLabel">Share via WhatsApp</span>
+                </a>
+              </div>
+              <p class="form-note" id="sendNote">Choose the recipient in WhatsApp and tap Send. Reviewing a request does not send it.</p>
+              <p class="form-note" id="copyStatus" role="status"></p>
+            </div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="wizard-nav">
+              <button type="button" class="btn btn-ghost" id="prevBtn" hidden>
+                <svg class="arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6L13 5Z"/></svg><span id="prevLabel">Back</span>
+              </button>
+              <button type="submit" class="btn btn-gold" id="nextBtn">
+                <span id="nextLabel">Next: Vehicle</span>
+                <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6L13 5Z"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Live trip summary -->
+          <aside class="summary" aria-label="Trip summary">
+            <div class="summary-card">
+              <div class="summary-head">
+                <img src="assets/logo.jpg" alt="" width="44" height="44" />
+                <div><p class="summary-title">Trip summary</p><p class="muted small">Updates as you fill in the form</p></div>
+              </div>
+              <dl id="summaryList">
+                <div><dt>Service</dt><dd data-sum="service">—</dd></div>
+                <div><dt>Vehicle</dt><dd data-sum="vehicle">—</dd></div>
+                <div><dt>Pick-up</dt><dd data-sum="pickup">—</dd></div>
+                <div><dt>Destination</dt><dd data-sum="dropoff">—</dd></div>
+                <div><dt>Date &amp; time</dt><dd data-sum="when">—</dd></div>
+                <div><dt>Return</dt><dd data-sum="returnDate">—</dd></div>
+                <div><dt>Passengers</dt><dd data-sum="passengers">1</dd></div>
+              </dl>
+              <div class="contact-card">
+                <strong id="contactTitle">Before you share</strong>
+                <span id="contactText">Check the recipient before sending your personal details. This site does not select a contact for you.</span>
+              </div>
+            </div>
+          </aside>
         </div>
+      </div>
+    </section>
 
-        <div class="form-row">
-          <label>Pick-up date *
-            <input type="date" name="pickupDate" id="f-pickupDate" required />
-          </label>
-          <label>Pick-up time *
-            <input type="time" name="pickupTime" id="f-pickupTime" required value="08:00" />
-          </label>
+    <!-- ============ Tours ============ -->
+    <section class="section section-dark" id="tours">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Discover the region</span>
+          <h2>Popular <span class="g">Bicol Tours</span></h2>
+          <p class="sub">Tell us where you want to go — we'll handle the ride.</p>
         </div>
-
-        <div class="form-row">
-          <label>Return date
-            <input type="date" name="returnDate" id="f-returnDate" />
-          </label>
-          <label>Passengers
-            <input type="number" name="passengers" id="f-passengers" min="1" max="30" value="1" />
-          </label>
+        <div class="tours-grid">
+          <article class="tour reveal feature">
+            <span class="tag">Albay</span>
+            <h3>Mayon Volcano &amp; Cagsawa Ruins</h3>
+            <p>The iconic perfect cone and the historic belfry ruins in Daraga.</p>
+            <a href="#book" class="link js-pick-tour" data-tour="Mayon Volcano & Cagsawa Ruins">Plan this trip <span>→</span></a>
+          </article>
+          <article class="tour reveal">
+            <span class="tag">Albay</span>
+            <h3>Legazpi City Tour</h3>
+            <p>Ligñon Hill, Legazpi Boulevard, Embarcadero and local food stops.</p>
+            <a href="#book" class="link js-pick-tour" data-tour="Legazpi City Tour">Plan this trip <span>→</span></a>
+          </article>
+          <article class="tour reveal">
+            <span class="tag">Sorsogon</span>
+            <h3>Donsol</h3>
+            <p>Seasonal whale shark interaction and firefly river cruise.</p>
+            <a href="#book" class="link js-pick-tour" data-tour="Donsol, Sorsogon">Plan this trip <span>→</span></a>
+          </article>
+          <article class="tour reveal">
+            <span class="tag">Albay</span>
+            <h3>Sumlang Lake &amp; Quitinday Hills</h3>
+            <p>Bamboo rafts with a Mayon backdrop and rolling green hills in Camalig.</p>
+            <a href="#book" class="link js-pick-tour" data-tour="Sumlang Lake & Quitinday Hills">Plan this trip <span>→</span></a>
+          </article>
+          <article class="tour reveal">
+            <span class="tag">Camarines Sur</span>
+            <h3>Naga City &amp; CWC</h3>
+            <p>Pilgrim city of Bicol and the CamSur Watersports Complex.</p>
+            <a href="#book" class="link js-pick-tour" data-tour="Naga City & CWC">Plan this trip <span>→</span></a>
+          </article>
+          <article class="tour reveal">
+            <span class="tag">Anywhere</span>
+            <h3>Custom Itinerary</h3>
+            <p>Tell us your stops — we'll plan the route and the ride.</p>
+            <a href="#book" class="link js-pick-tour" data-tour="Custom Itinerary">Plan my tour <span>→</span></a>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <label>Notes / special requests
-          <textarea name="notes" id="f-notes" rows="3" placeholder="Child seat, extra luggage, tour itinerary, flight number…"></textarea>
-        </label>
-
-        <p class="form-error" id="formError" role="alert"></p>
-
-        <button type="submit" class="btn btn-gold btn-block">Review Request</button>
-        <div id="requestPreview" hidden>
-          <label>Your request
-            <textarea id="requestMessage" rows="11" readonly></textarea>
-          </label>
-          <button type="button" id="copyRequest" class="btn btn-gold btn-block">Copy request</button>
-          <a id="sendBtn" class="btn btn-wa btn-block" target="_blank" rel="noopener noreferrer">
-          <svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.32.66 4.48 1.8 6.31L4 29l7.9-1.76A12 12 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm5.4 14.46c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-            <span id="sendLabel">Share via WhatsApp</span>
-          </a>
-          <p class="form-note" id="sendNote">Choose the recipient in WhatsApp and tap Send. Reviewing a request does not send it.</p>
-          <p class="form-note" id="copyStatus" role="status"></p>
+    <!-- ============ How it works ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Simple &amp; fast</span>
+          <h2>How <span class="g">Booking Works</span></h2>
         </div>
-      </form>
-    </div>
-  </section>
+        <ol class="timeline">
+          <li class="reveal"><span class="dot">1</span><h3>Plan your trip</h3><p>Pick a service, dates and your pick-up point.</p></li>
+          <li class="reveal"><span class="dot">2</span><h3>Choose a vehicle</h3><p>Sedan, SUV, MPV or van — or let us recommend.</p></li>
+          <li class="reveal"><span class="dot">3</span><h3>Send your request</h3><p>Copy it or share it on WhatsApp in one tap.</p></li>
+          <li class="reveal"><span class="dot">4</span><h3>Get confirmed &amp; go</h3><p>We reply with availability and rate. Enjoy the drive.</p></li>
+        </ol>
+      </div>
+    </section>
 
-  <!-- Tours -->
-  <section class="section section-dark" id="tours">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Discover the region</span>
-        <h2>Popular <span class="g">Bicol Tours</span></h2>
-        <div class="gold-rule"></div>
+    <!-- ============ FAQ ============ -->
+    <section class="section section-dark" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <span class="eyebrow">Good to know</span>
+          <h2>Frequently Asked <span class="g">Questions</span></h2>
+          <p class="sub left">Can't find your answer? Include your question in the notes of your booking request.</p>
+          <a href="#book" class="btn btn-gold">Start a booking</a>
+        </div>
+        <div class="faq-list">
+          <details class="reveal" open><summary>What do I need for a self-drive rental?</summary><p>A valid driver's license, a valid government ID, and a reservation deposit. We'll tell you the exact requirements when we confirm your booking.</p></details>
+          <details class="reveal"><summary>Can I book a car with a driver?</summary><p>Yes. Choose “With Driver” in the booking form. Our drivers are experienced with routes all over the Bicol Region.</p></details>
+          <details class="reveal"><summary>Do you do airport pick-ups?</summary><p>Yes — we serve Bicol International Airport and other terminals. Add your flight number in the notes so we can track your arrival.</p></details>
+          <details class="reveal"><summary>How do I pay?</summary><p>Payment options and the deposit amount are given with your booking confirmation.</p></details>
+          <details class="reveal"><summary>What areas do you cover?</summary><p>We're based in the Bicol Region and serve Albay, Camarines Sur, Sorsogon, Camarines Norte and nearby provinces. Long-distance trips are available on request.</p></details>
+        </div>
       </div>
-      <div class="tours-grid">
-        <div class="tour"><h3>Mayon Volcano &amp; Cagsawa Ruins</h3><p>The iconic perfect cone and the historic belfry ruins in Daraga, Albay.</p><a href="#book" class="link js-pick-tour" data-tour="Mayon Volcano & Cagsawa Ruins">Book this tour →</a></div>
-        <div class="tour"><h3>Legazpi City Tour</h3><p>Ligñon Hill, Legazpi Boulevard, Embarcadero and local food stops.</p><a href="#book" class="link js-pick-tour" data-tour="Legazpi City Tour">Book this tour →</a></div>
-        <div class="tour"><h3>Donsol, Sorsogon</h3><p>Seasonal whale shark interaction and firefly river cruise.</p><a href="#book" class="link js-pick-tour" data-tour="Donsol, Sorsogon">Book this tour →</a></div>
-        <div class="tour"><h3>Sumlang Lake &amp; Quitinday Hills</h3><p>Bamboo rafts with a Mayon backdrop and rolling green hills in Camalig.</p><a href="#book" class="link js-pick-tour" data-tour="Sumlang Lake & Quitinday Hills">Book this tour →</a></div>
-        <div class="tour"><h3>Naga City &amp; CWC</h3><p>Pilgrim city of Bicol, Peñafrancia shrines and CamSur Watersports Complex.</p><a href="#book" class="link js-pick-tour" data-tour="Naga City & CWC">Book this tour →</a></div>
-        <div class="tour"><h3>Custom Itinerary</h3><p>Tell us where you want to go — we'll plan the route and the ride.</p><a href="#book" class="link js-pick-tour" data-tour="Custom Itinerary">Plan my tour →</a></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- How it works -->
-  <section class="section" id="how">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Simple &amp; fast</span>
-        <h2>How <span class="g">Booking Works</span></h2>
-        <div class="gold-rule"></div>
+    <!-- ============ CTA band ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div>
+          <h2>Ready to hit the road?</h2>
+          <p>Your request takes about two minutes to prepare.</p>
+        </div>
+        <a href="#book" class="btn btn-dark btn-lg">Book Your Ride</a>
       </div>
-      <div class="steps">
-        <div class="step"><span class="num">1</span><h3>Fill in the form</h3><p>Choose your service, vehicle, dates and pick-up point.</p></div>
-        <div class="step"><span class="num">2</span><h3>Share your request</h3><p>Review your details, then send the request to your Mayon Drive contact.</p></div>
-        <div class="step"><span class="num">3</span><h3>Get confirmed</h3><p>We reply with availability, rate and reservation details.</p></div>
-        <div class="step"><span class="num">4</span><h3>Enjoy the drive</h3><p>Pick up your car or meet your driver — your journey, our pride.</p></div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FAQ -->
-  <section class="section section-dark" id="faq">
-    <div class="container narrow">
-      <div class="section-head">
-        <span class="eyebrow">Good to know</span>
-        <h2>Frequently Asked <span class="g">Questions</span></h2>
-        <div class="gold-rule"></div>
-      </div>
-      <details><summary>What do I need for a self-drive rental?</summary><p>A valid driver's license, a valid government ID, and a reservation deposit. Our team will tell you the exact requirements when we confirm your booking on WhatsApp.</p></details>
-      <details><summary>Can I book a car with a driver?</summary><p>Yes. Choose “With Driver (Chauffeur)” in the booking form. Our drivers are experienced with routes all over the Bicol Region.</p></details>
-      <details><summary>Do you do airport pick-ups?</summary><p>Yes — we serve Bicol International Airport and other terminals. Add your flight number in the notes so we can track your arrival.</p></details>
-      <details><summary>How do I pay?</summary><p>Payment options and the deposit amount are given with your confirmation on WhatsApp.</p></details>
-      <details><summary>What areas do you cover?</summary><p>We're based in the Bicol Region and serve Albay, Camarines Sur, Sorsogon, Camarines Norte and nearby provinces. Long-distance trips are available on request.</p></details>
-    </div>
-  </section>
-
-  <!-- Footer -->
+  <!-- ============ Footer ============ -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/logo.jpg" alt="Mayon Drive logo" />
+        <img src="assets/logo.jpg" alt="Mayon Drive logo" width="84" height="84" />
         <div>
           <p class="brand-text"><span class="w">MAYON</span> <span class="g">DRIVE</span></p>
           <p class="tag">Car Rental Services · “Your Journey, Our Pride.”</p>
@@ -295,12 +469,25 @@
     <p class="copyright">© <span id="year"></span> Mayon Drive Car Rental Services. All rights reserved.</p>
   </footer>
 
-  <!-- Floating WhatsApp button: shown only when CONFIG.whatsappNumber is set -->
-  <a hidden class="wa-float js-wa-quick" target="_blank" rel="noopener" aria-label="Chat with Mayon Drive on WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.32.66 4.48 1.8 6.31L4 29l7.9-1.76A12 12 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm0 21.8c-1.86 0-3.6-.5-5.1-1.38l-.36-.21-4.68 1.04 1-4.55-.24-.38A9.75 9.75 0 0 1 6.2 15c0-5.420 4.42-9.8 9.84-9.8 5.4 0 9.8 4.38 9.8 9.8 0 5.4-4.4 9.8-9.8 9.8Zm5.4-7.34c-.3-.15-1.75-.86-2.020-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.250-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+  <!-- Back to top -->
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l7 7-1.4 1.4-4.6-4.6V20h-2V7.8l-4.6 4.6L5 11l7-7Z"/></svg>
   </a>
 
-  <script src="script.js?v=6"></script>
+  <!-- Floating WhatsApp button: shown only when CONFIG.whatsappNumber is set -->
+  <a hidden class="wa-float js-wa-quick" target="_blank" rel="noopener" aria-label="Chat with Mayon Drive on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-wa" /></svg>
+  </a>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Shared icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.32.66 4.48 1.8 6.31L4 29l7.9-1.76A12 12 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm0 21.8c-1.86 0-3.6-.5-5.1-1.38l-.36-.21-4.68 1.04 1-4.55-.24-.38A9.75 9.75 0 0 1 6.2 15c0-5.42 4.42-9.8 9.84-9.8 5.4 0 9.8 4.38 9.8 9.8 0 5.4-4.4 9.8-9.8 9.8Zm5.4-7.34c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></symbol>
+  </svg>
+
+  <script src="script.js?v=8"></script>
   <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
