@@ -32,12 +32,6 @@ function waLink(text) {
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-function openWhatsApp(text) {
-  const url = waLink(text);
-  const win = window.open(url, "_blank", "noopener");
-  if (!win) window.location.href = url; // popup blocked → same tab
-}
-
 function todayISO() {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -133,8 +127,10 @@ form.pickupDate.addEventListener("change", () => {
 });
 $("#year").textContent = new Date().getFullYear();
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
+const sendBtn = $("#sendBtn");
+
+// Validate; returns the WhatsApp message text, or null if invalid.
+function buildBooking() {
   errorBox.textContent = "";
   $$(".invalid", form).forEach((el) => el.classList.remove("invalid"));
 
@@ -189,5 +185,20 @@ form.addEventListener("submit", (e) => {
     `Please confirm availability and rate. Thank you!`,
   ].filter((l) => l !== null);
 
-  openWhatsApp(lines.join("\n"));
+  return lines.join("\n");
+}
+
+// The send button is a real link (works on every host, including sandboxed
+// previews). On click we validate; if valid we point it at WhatsApp and let
+// the browser open it, otherwise we cancel.
+sendBtn.addEventListener("click", (e) => {
+  const text = buildBooking();
+  if (!text) { e.preventDefault(); return; }
+  sendBtn.href = waLink(text);
+});
+
+// Pressing Enter in a field submits the form → same as clicking the button.
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  sendBtn.click();
 });

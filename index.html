@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mayon Drive Car Rental Services | Bicol Region, Philippines</title>
+  <meta name="claude:search" content="Car rental website for a Bicol, Philippines rental business in black and gold. Visitors browse services, fleet and tours, then fill in a booking form that opens WhatsApp with the booking pre-typed. Like a rent-a-car landing page with WhatsApp booking." />
   <meta name="description" content="Mayon Drive Car Rental Services — self-drive rentals, chauffeur-driven rentals, airport transfers, point-to-point trips and Bicol tours. Book instantly via WhatsApp." />
   <meta property="og:title" content="Mayon Drive Car Rental Services" />
   <meta property="og:description" content="Your Journey, Our Pride. Book your car in Bicol instantly via WhatsApp." />
@@ -141,10 +142,10 @@
       <form class="booking-form" id="bookingForm" novalidate>
         <div class="form-row">
           <label>Full name *
-            <input type="text" name="name" required autocomplete="name" placeholder="Juan Dela Cruz" />
+            <input type="text" name="name" id="f-name" required autocomplete="name" placeholder="Juan Dela Cruz" />
           </label>
           <label>Mobile number *
-            <input type="tel" name="phone" required autocomplete="tel" placeholder="09XX XXX XXXX" />
+            <input type="tel" name="phone" id="f-phone" required autocomplete="tel" placeholder="09XX XXX XXXX" />
           </label>
         </div>
 
@@ -169,41 +170,41 @@
 
         <div class="form-row">
           <label>Pick-up location *
-            <input type="text" name="pickup" required placeholder="e.g. Bicol Int'l Airport, Legazpi City" />
+            <input type="text" name="pickup" id="f-pickup" required placeholder="e.g. Bicol Int'l Airport, Legazpi City" />
           </label>
           <label>Drop-off / destination
-            <input type="text" name="dropoff" placeholder="e.g. Cagsawa Ruins, Daraga" />
+            <input type="text" name="dropoff" id="f-dropoff" placeholder="e.g. Cagsawa Ruins, Daraga" />
           </label>
         </div>
 
         <div class="form-row">
           <label>Pick-up date *
-            <input type="date" name="pickupDate" required />
+            <input type="date" name="pickupDate" id="f-pickupDate" required />
           </label>
           <label>Pick-up time *
-            <input type="time" name="pickupTime" required value="08:00" />
+            <input type="time" name="pickupTime" id="f-pickupTime" required value="08:00" />
           </label>
         </div>
 
         <div class="form-row">
           <label>Return date
-            <input type="date" name="returnDate" />
+            <input type="date" name="returnDate" id="f-returnDate" />
           </label>
           <label>Passengers
-            <input type="number" name="passengers" min="1" max="30" value="1" />
+            <input type="number" name="passengers" id="f-passengers" min="1" max="30" value="1" />
           </label>
         </div>
 
         <label>Notes / special requests
-          <textarea name="notes" rows="3" placeholder="Child seat, extra luggage, tour itinerary, flight number…"></textarea>
+          <textarea name="notes" id="f-notes" rows="3" placeholder="Child seat, extra luggage, tour itinerary, flight number…"></textarea>
         </label>
 
         <p class="form-error" id="formError" role="alert"></p>
 
-        <button type="submit" class="btn btn-wa btn-block">
+        <a href="#book" id="sendBtn" class="btn btn-wa btn-block" target="_blank" rel="noopener">
           <svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.32.66 4.48 1.8 6.31L4 29l7.9-1.76A12 12 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm5.4 14.46c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
           Send Booking via WhatsApp
-        </button>
+        </a>
         <p class="form-note">By tapping the button, WhatsApp opens with your booking details already typed in. Just press send.</p>
       </form>
     </div>
@@ -294,5 +295,6 @@
   </a>
 
   <script src="script.js"></script>
+  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
